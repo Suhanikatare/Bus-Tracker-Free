@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BusTrack - Your Friendly Bus Companion</title>
+  <link rel="icon" href="bus logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo-container">
+          <img src="bus logo.png" class="logo" alt="BusTrack Logo" />
+          <h1>BusTrack</h1>
+        </div>
+        <img src="bus2.png" class="header-bus-image" alt="Bus Illustration" />
+        <nav class="user-nav" id="userNav"></nav>
+      </div>
+    </header>
+    <main class="app-main">
+      <section class="welcome-section">
+        <h2>Welcome to BusTrack!</h2>
+        <p>Your friendly guide to hassle-free bus travel</p>
+      </section>
+      <section class="search-section">
+        <div class="search-container">
+          <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input 
+              id="busSearch" 
+              type="text" 
+              placeholder="Where would you like to go?" 
+              aria-label="Search buses"
+            />
+          </div>
+          <button id="searchBtn" class="btn-primary">
+            <i class="fas fa-search"></i> Find My Bus
+          </button>
+        </div>
+      </section>
+      <section class="features-section">
+        <h2 class="section-title">What can we help you with?</h2>
+        <div class="feature-grid">
+          <div class="feature-card" data-feature="tracking">
+            <div class="feature-icon"><i class="fas fa-bus"></i></div>
+            <h1>Live Bus Location Tracker</h1>
+              <div id="map"></div>
+            <p>See exactly where your bus is in real-time</p>
+          </div>
+          <div class="feature-card" data-feature="schedule">
+            <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
+            <h3>Bus Timings</h3>
+            <p>Never miss your bus with accurate schedules</p>
+          </div>
+          <div class="feature-card" data-feature="nearby">
+            <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h3>Buses Near You</h3>
+            <p>Find the closest bus stops to your location</p>
+          </div>
+          <div class="feature-card" data-feature="alerts">
+            <div class="feature-icon"><i class="fas fa-bell"></i></div>
+            <h3>Travel Updates</h3>
+            <p>Stay informed about delays and changes</p>
+          </div>
+        </div>
+      </section>
+      <section class="recent-routes">
+        <h2 class="section-title">Your Recent Journeys</h2>
+        <div class="route-list" id="recentRoutes">
+          <p class="empty-state">Your recent journeys will appear here</p>
+        </div>
+      </section>
+    </main>
+    <nav class="bottom-nav">
+      <a class="nav-item active" data-page="home">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a class="nav-item" data-page="favorites">
+        <i class="fas fa-star"></i>
+        <span>Saved</span>
+      </a>
+      <a class="nav-item" data-page="profile">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </a>
+      <a class="nav-item" id="loginNavItem">
+        <i class="fas fa-sign-in-alt"></i>
+        <span>Login</span>
+      </a>
+    </nav>
+  </div>
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal" aria-label="Close modal">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="auth-tabs">
+        <button class="tab-btn active" data-tab="login">Welcome Back</button>
+        <button class="tab-btn" data-tab="signup">Join Us</button>
+      </div>      
+      <form id="loginForm" class="auth-form active" data-form="login">
+        <h3>Welcome Back!</h3>
+        <p class="form-subtitle">We're happy to see you again</p>
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" required placeholder="Enter your email" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" class="btn-primary">Log In</button>
+        <div class="auth-footer">
+          <a href="#" class="text-link">Forgot your password?</a>
+        </div>
+      </form>
+      <form id="signupForm" class="auth-form" data-form="signup">
+        <h3>Create Your Account</h3>
+        <p class="form-subtitle">Join our community of happy travelers</p>
+        <div class="form-group">
+          <label for="signupName">Full Name</label>
+          <input id="signupName" type="text" required placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label for="signupEmail">Email Address</label>
+          <input id="signupEmail" type="email" required placeholder="Enter your email" />
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Create Password</label>
+          <input id="signupPassword" type="password" required placeholder="Choose a password" />
+        </div>
+        <div class="form-group">
+          <label for="signupConfirm">Confirm Password</label>
+          <input id="signupConfirm" type="password" required placeholder="Confirm your password" />
+        </div>
+        <button type="submit" class="btn-primary">Create Account</button>
+      </form>
+      <form id="otpLoginForm" class="auth-form" data-form="otp">
+        <h3>Quick Login</h3>
+        <p class="form-subtitle">Login with your phone number</p>
+        <div class="form-group">
+          <label for="otpPhone">Phone Number</label>
+          <input type="tel" id="otpPhone" placeholder="Enter your phone number" required />
+        </div>
+        <div class="form-group">
+          <label for="otpEmail">Email (Optional)</label>
+          <input type="email" id="otpEmail" placeholder="Enter your email" />
+        </div>
+        <div class="form-group" id="otpSection" style="display:none;">
+          <label for="otpCode">Verification Code</label>
+          <input type="text" id="otpCode" placeholder="Enter 6-digit code" maxlength="6" />
+        </div>
+        <button type="button" class="btn-primary" id="sendOtpBtn">Send Code</button>
+        <p id="otpMsg" class="message-text"></p>
+      </form>      
+    </div>
+  </div>
+  <div class="modal" id="studentModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="studentModal.classList.remove('active')" aria-label="Close student modal">
+        <i class="fas fa-times"></i>
+      </button>
+      <h2>Student Access</h2>
+      <p class="form-subtitle">Quick access for students</p>
+      <form id="studentLoginForm">
+        <div class="form-group">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="enrollmentNo">Enrollment Number</label>
+          <input type="text" id="enrollmentNo" required placeholder="Enter your enrollment number" />
+        </div>
+        <button type="submit" class="btn-primary">Access Account</button>
+        <p id="studentMessage" class="message-text"></p>
+      </form>
+    </div>
+  </div>
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>  
+<script src="script.js"></script>
+</body>
+</html>
