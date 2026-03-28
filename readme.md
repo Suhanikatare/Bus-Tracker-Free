@@ -1,85 +1,106 @@
 # 🚌 Bus Tracker
 
-## 📌 Overview
-
-The **Bus Tracker** is a real-time tracking system that helps monitor the live location of a bus. This project is designed to improve convenience and efficiency for users by providing accurate location updates of the bus driver.
+A web-based Bus Tracking System that allows users to monitor the live location of a bus in real-time. This project is built using JavaScript and Node.js, providing a simple and efficient way to visualize bus movement.
 
 ---
 
-## 🎯 Objective
+## 🚀 Features
 
-To provide a simple and efficient way to track the current location of a bus in real time using modern web technologies.
+* 📍 Real-time bus location tracking
+* 🗺️ Map-based visualization
+* ⚡ Fast and lightweight application
+* 🔄 Live updates using JavaScript
+* 🌐 Backend server using Node.js
 
 ---
 
 ## 🛠️ Tech Stack
 
 * **Frontend:** HTML, CSS, JavaScript
-* **Core Language:** JavaScript
-* **APIs (if used):** Geolocation API / Maps API
+* **Backend:** Node.js
+* **Package Manager:** npm
 
 ---
 
-## ✨ Features
-
-* 📍 Real-time bus location tracking
-* 🗺️ Map integration to visualize location
-* 🔄 Continuous location updates
-* 📱 Simple and user-friendly interface
-
----
-
-## ⚙️ How It Works
-
-* The system captures the **live location of the bus driver** using GPS.
-* The location is processed using JavaScript.
-* The updated location is displayed on a map interface for users.
-
----
-
-## 🚀 Installation & Setup
-
-### Step 1: Clone the repository
-
-```bash
-git clone https://github.com/your-username/bus-tracker.git
-```
-
-### Step 2: Open the project folder
-
-```bash
-cd bus-tracker
-```
-
-### Step 3: Run the project
-
-* Open `index.html` in your browser
-
----
-
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```
-bus-tracker/
-│── index.html
-│── style.css
-│── script.js
-│── README.md
+bus-tracker-free/
+│
+├── public/            # Frontend files
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── node_modules/      # Dependencies
+├── server.js          # Backend server
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
 ---
 
-## 🚀 Future Improvements
+## ▶️ How to Run the Project
 
-* Add login system for users
-* Improve map accuracy and UI
-* Add notifications for arrival time
-* Integrate backend for data storage
+### 🔹 Step 1: Clone the Repository
+
+```
+git clone https://github.com/Suhanikatare/Bus-Tracker-Free.git
+```
+
+### 🔹 Step 2: Navigate to Folder
+
+```
+cd Bus-Tracker-Free
+```
+
+### 🔹 Step 3: Install Dependencies
+
+```
+npm install
+```
+
+### 🔹 Step 4: Start the Server
+
+```
+node server.js
+```
 
 ---
 
-## ⭐ Conclusion
+## 🌐 Access the App
 
-This project demonstrates how real-time tracking systems can be built using JavaScript and location-based services to solve real-world problems.
+Open your browser and go to:
+
+```
+http://localhost:3000
+```
 
 ---
+
+## 📸 Screenshots
+
+*(Add your project screenshots here to make it more attractive)*
+
+---
+
+## 💡 Future Improvements
+
+* 📡 GPS-based real-time tracking
+* 🔔 Bus arrival notifications
+* 👨‍🎓 User authentication system
+* 📱 Mobile responsive design
+* 🧭 Smart route optimization
+
+---
+
+## 🤝 Contribution
+
+Contributions are welcome! Feel free to fork and improve the project.
+
+---
+
+## 📌 Note
+
+This project is built for learning and demonstration purposes, showcasing real-time tracking concepts using JavaScript and Node.js.
